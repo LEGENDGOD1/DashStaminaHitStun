@@ -22,7 +22,7 @@ class DASHSTAMINAHITSTUN_API UCombatComponent : public UActorComponent
 	GENERATED_BODY()
 
 private:
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Status")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Status", meta = (AllowPrivateAccess = "true"))
 	bool bIsInvulnerable = false;
 
 public:	

@@ -82,7 +82,9 @@ void UCombatComponent::GrantInvulnerability(float Duration)
 
 	bIsInvulnerable = true;
 
-	if (UWorld* World = GetWorld())
+	UWorld* World = GetWorld();
+
+	if (World)
 	{
 	World->GetTimerManager().SetTimer(
 		InvulnerabilityTimerHandle,
@@ -96,8 +98,9 @@ void UCombatComponent::GrantInvulnerability(float Duration)
 void UCombatComponent::ClearInvulnerability()
 {
 	bIsInvulnerable = false;
+	UWorld* World = GetWorld();
 
-	if (UWorld* World = GetWorld())
+	if (World)
 	{
 		World->GetTimerManager().ClearTimer(InvulnerabilityTimerHandle);
 	}
