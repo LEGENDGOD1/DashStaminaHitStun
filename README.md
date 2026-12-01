@@ -16,4 +16,6 @@ While building the combat state and stamina C++ foundation, I ran into and resol
 
 Wired `CombatComponent` and `StaminaComponent` into the character, input, hazard, and overhead stamina bar Blueprints with AI guidance to test dashing, stamina drain/regen, hitstun, and i-frames in-engine.
 
+CHECK THE OUTPUT RECORDING:
+
 https://github.com/LEGENDGOD1/DashStaminaHitStun/raw/main/DashStaminaHtStun.mp4
