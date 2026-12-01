@@ -11,16 +11,18 @@ void UStaminaComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	CurrentEnergy = MaxEnergy;
+	bIsRegenerating = true;
 }
 
 void UStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	if (bIsRegenerating)
+	
+	if (bIsRegenerating && CurrentEnergy < MaxEnergy)
 	{
 		RegenEnergy(DeltaTime);
 	}
+	
 }
 
 bool UStaminaComponent::UseEnergy(float EnergyCost)
@@ -31,7 +33,25 @@ bool UStaminaComponent::UseEnergy(float EnergyCost)
 	}
 
 	CurrentEnergy = FMath::Clamp(CurrentEnergy - EnergyCost, 0.0f, MaxEnergy);
+	
+	if (UWorld* World = GetWorld())
+	{
+		World->GetTimerManager().ClearTimer(RegenDelayTimerHandle);
+		World->GetTimerManager().SetTimer(
+			RegenDelayTimerHandle,
+			this,
+			&UStaminaComponent::StartRegen,
+			1.0f,
+			false
+		);
+	}
+
 	return true;
+}
+
+void UStaminaComponent::StartRegen()
+{
+	bIsRegenerating = true;
 }
 
 bool UStaminaComponent::HasEnoughEnergy(float EnergyCost) const

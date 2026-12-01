@@ -41,9 +41,12 @@ protected:
 	virtual void BeginPlay() override;
 
 	FTimerHandle IsRegeneratingEnergy;
+	FTimerHandle RegenDelayTimerHandle;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Status")
 	bool bIsRegenerating = false;
+
+	void StartRegen();
 
 	UPROPERTY(EditDefaultsOnly, Category = "Stats")
 	float RegenRate = 15.0f;
