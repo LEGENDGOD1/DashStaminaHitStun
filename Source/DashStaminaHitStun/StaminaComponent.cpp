@@ -1,4 +1,5 @@
 #include "StaminaComponent.h"
+#include "Engine/World.h"
 #include "TimerManager.h"
 
 UStaminaComponent::UStaminaComponent()

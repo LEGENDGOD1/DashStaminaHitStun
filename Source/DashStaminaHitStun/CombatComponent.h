@@ -20,11 +20,6 @@ UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class DASHSTAMINAHITSTUN_API UCombatComponent : public UActorComponent
 {
 	GENERATED_BODY()
-
-private:
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Status", meta = (AllowPrivateAccess = "true"))
-	bool bIsInvulnerable = false;
-
 public:	
 	// Sets default values for this component's properties
 	UCombatComponent();
@@ -45,9 +40,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Status")
 	bool IsDashing() const;
 
-
 	UFUNCTION(BlueprintCallable, Category = "Status")
 	bool TrySetState(ECombatState NewState);
+
+	UFUNCTION(BlueprintCallable, Category = "Status")
+	void GrantInvulnerability(float Duration);
+
+	UFUNCTION(BlueprintCallable, Category = "Status")
+	void ClearInvulnerability();
 
 protected:
 	// Called when the game starts
@@ -58,11 +58,8 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Status")
 	ECombatState CurrentState = ECombatState::Idle;
 
-	UFUNCTION(BlueprintCallable, Category = "Status")
-	void GrantInvulnerability(float Duration);
-
-	UFUNCTION(BlueprintCallable, Category = "Status")
-	void ClearInvulnerability();
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Status")
+	bool bIsInvulnerable = false;
 
 public:	
 	// Called every frame

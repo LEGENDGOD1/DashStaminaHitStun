@@ -106,21 +106,32 @@ void UCombatComponent::ClearInvulnerability()
 	}
 }
 
-bool UCombatComponent::bTrySetState(ECombatState NewState)
-{
+bool UCombatComponent::TrySetState(ECombatState NewState)
+{	
+	if (CurrentState == NewState || (NewState == ECombatState::Staggered && bIsInvulnerable))
+	{
+		return false;
+	}
+
+	//makes sure current state can change to new state when in one of the given current states.
 	if (CurrentState == ECombatState::Recovering || CurrentState == ECombatState::Idle || CurrentState == ECombatState::Attacking)
 	{
 		CurrentState = NewState;
 		return true;
 	}
-	if (CurrentState == ECombatState::Staggered && NewState == ECombatState::Idle)
+	//makes sure that the dash can be changed to any kind of new state as long as it isnt invulnerable or can only be changed to given states when invulnerable
+	if (CurrentState == ECombatState::Dashing && (NewState == ECombatState::Recovering || NewState == ECombatState::Idle || NewState == ECombatState::Attacking || (NewState == ECombatState::Staggered && !bIsInvulnerable)))
 	{
+		ClearInvulnerability();
 		CurrentState = NewState;
 		return true;
 	}
-	if (bIsInvulnerable == false && CurrentState == ECombatState::Dashing && NewState == ECombatState::Staggered)
+
+	//makes sure that the character returns to idle once stagger is over but also allows any new states that may override idle.
+	if (CurrentState == ECombatState::Staggered && NewState == ECombatState::Idle)
 	{
-		CurrentState = ECombatState::Staggered;
+		ClearInvulnerability();
+		CurrentState = NewState;
 		return true;
 	}
 	return false;
